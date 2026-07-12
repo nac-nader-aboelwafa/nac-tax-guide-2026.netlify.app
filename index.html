@@ -192,15 +192,15 @@ body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);colo
 <!-- Tab: Dual -->
 <div id="tab-dual" class="tab-content">
   <div class="warning-box">
-    <div style="font-weight:bold;color:var(--red);margin-bottom:6px;">⚠️ تنبيه قانوني مهم</div>
+    <div style="font-weight:bold;color:var(--red);margin-bottom:6px;">⚠️ تنبيه قانوني</div>
     <div style="font-size:14px;color:#555;line-height:1.8;">
-      لا يوجد نص قانوني صريح يحدد آلية توزيع الشريحة المعفاة (40,000 ج.م) بين جهتي عمل. الإعفاء الشخصي (20,000 ج.م) يُمنح لدى جهة واحدة فقط. الآلية التالية تعتمد على التطبيق العملي الأكثر شيوعًا (توزيع نسبي للشريحة المعفاة) مع الإشارة إلى أن التسوية النهائية تخضع لتعليمات مصلحة الضرائب.
+      بموجب قانون الضريبة على الدخل المصري، الإعفاء الشخصي (20,000 ج.م سنويًا) والشريحة المعفاة (40,000 ج.م سنويًا) يُطبَّقان لدى <b>جهة عمل واحدة فقط</b> يختارها الموظف كجهة رئيسية. لا يجوز توزيع الإعفاء بين جهتين أو أكثر.
     </div>
   </div>
 
   <div class="dual-grid">
     <div class="card dual-box">
-      <h3 style="color:var(--gold);margin:0 0 16px;">🏢 الجهة الأولى (الأساسية)</h3>
+      <h3 style="color:var(--gold);margin:0 0 16px;">🏢 الجهة الرئيسية</h3>
       <div class="input-group">
         <label>المرتب الشهري (ج.م)</label>
         <input type="number" id="dual1-salary" value="15000" min="0" step="100" oninput="calculateDual()">
@@ -213,14 +213,14 @@ body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);colo
         <label>البدلات الخاضعة</label>
         <input type="number" id="dual1-allowances" value="0" min="0" step="100" oninput="calculateDual()">
       </div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:12px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-top:12px;background:#E8F5E9;padding:10px;border-radius:6px;">
         <input type="checkbox" id="dual1-personal" checked onchange="document.getElementById('dual2-personal').checked=!this.checked;calculateDual()" style="transform:scale(1.2);">
-        <label for="dual1-personal" style="font-size:13px;color:#555;cursor:pointer;">تطبيق الإعفاء الشخصي (20,000 ج.م) هنا</label>
+        <label for="dual1-personal" style="font-size:13px;color:#2E7D32;cursor:pointer;font-weight:600;">✓ الجهة الرئيسية — تطبيق الإعفاء الشخصي والشريحة المعفاة</label>
       </div>
     </div>
 
     <div class="card dual-box-2">
-      <h3 style="color:var(--gold-dark);margin:0 0 16px;">🏢 الجهة الثانية</h3>
+      <h3 style="color:var(--gold-dark);margin:0 0 16px;">🏢 الجهة الثانوية</h3>
       <div class="input-group">
         <label>المرتب الشهري (ج.م)</label>
         <input type="number" id="dual2-salary" value="10000" min="0" step="100" oninput="calculateDual()">
@@ -233,21 +233,46 @@ body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);colo
         <label>البدلات الخاضعة</label>
         <input type="number" id="dual2-allowances" value="0" min="0" step="100" oninput="calculateDual()">
       </div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:12px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-top:12px;background:#FFF3E0;padding:10px;border-radius:6px;">
         <input type="checkbox" id="dual2-personal" onchange="document.getElementById('dual1-personal').checked=!this.checked;calculateDual()" style="transform:scale(1.2);">
-        <label for="dual2-personal" style="font-size:13px;color:#555;cursor:pointer;">تطبيق الإعفاء الشخصي (20,000 ج.م) هنا</label>
+        <label for="dual2-personal" style="font-size:13px;color:var(--red);cursor:pointer;font-weight:600;">✗ الجهة الثانوية — لا يُطبَّق الإعفاء</label>
       </div>
     </div>
   </div>
 
   <div id="dual-results"></div>
-  <div class="card" style="margin-top:24px;">
-    <h3 class="card-title">📐 مقارنة طرق التوزيع المقترحة</h3>
-    <div id="dual-methods"></div>
-  </div>
-</div>
 
-<!-- Tab: Examples -->
+  <div class="card" style="margin-top:24px;">
+    <h3 class="card-title">📋 كيف يتم احتساب الضريبة عند العمل لدى أكثر من جهة؟</h3>
+    <div style="font-size:14px;color:#555;line-height:2;">
+      <ul style="padding-right:20px;">
+        <li>يختار الموظف <b>جهة عمل رئيسية واحدة</b> فقط.</li>
+        <li>الجهة الرئيسية فقط هي التي تُطبِّق <b>الإعفاء الشخصي (20,000 ج.م)</b> و<b>الشريحة المعفاة (40,000 ج.م)</b>.</li>
+        <li>باقي جهات العمل (الثانوية) <b>لا تطبق الإعفاء الشخصي</b> و<b>لا تطبق الشريحة المعفاة</b>.</li>
+        <li>لا يجوز توزيع الإعفاء أو الشريحة المعفاة بين جهتين أو أكثر.</li>
+        <li>عند وجود فروق يتم تسويتها وفقاً للقواعد الضريبية المصرية عند الفحص أو التسوية السنوية.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:24px;">
+    <h3 class="card-title">📊 مثال توضيحي — العمل لدى جهتين</h3>
+    <div style="font-size:14px;color:#555;line-height:1.8;">
+      <div style="background:#f8f8f8;padding:16px;border-radius:8px;margin-bottom:16px;">
+        <div style="font-weight:bold;color:#1A1A1A;margin-bottom:8px;">بيانات المثال:</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div><b>الجهة الرئيسية:</b> مرتب شهري 15,000 ج.م</div>
+          <div><b>الجهة الثانوية:</b> مرتب شهري 10,000 ج.م</div>
+        </div>
+      </div>
+      <div id="dual-example-results"></div>
+      <button class="btn btn-gold" style="margin-top:16px;width:100%;" onclick="toggleDualExampleSteps()">
+        📋 عرض خطوات الحساب
+      </button>
+      <div id="dual-example-steps" style="display:none;margin-top:16px;"></div>
+    </div>
+  </div>
+</div><!-- Tab: Examples -->
 <div id="tab-examples" class="tab-content">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;" id="examples-grid"></div>
 </div>
@@ -631,23 +656,22 @@ function calculateDual(){
   const ins2 = parseFloat(document.getElementById('dual2-insurance').value)||0;
   const all2 = parseFloat(document.getElementById('dual2-allowances').value)||0;
 
-  const totalIncome = (s1+all1)*12 + (s2+all2)*12;
-  const prop1 = totalIncome > 0 ? ((s1+all1)*12)/totalIncome : 0.5;
-  const exempt1 = 40000 * prop1;
-  const exempt2 = 40000 - exempt1;
-
-  const r1 = computeDualEmployer(s1*12, all1*12, ins1, exempt1, hasPersonal1?20000:0);
-  const r2 = computeDualEmployer(s2*12, all2*12, ins2, exempt2, hasPersonal1?0:20000);
+  // Primary employer gets full exemption (20,000) and full exempt bracket (40,000)
+  // Secondary employer gets ZERO exemption and ZERO exempt bracket
+  const r1 = computeDualEmployer(s1*12, all1*12, ins1, 40000, hasPersonal1?20000:0);
+  const r2 = computeDualEmployer(s2*12, all2*12, ins2, 0, hasPersonal1?0:20000);
 
   const totalTax = r1.tax + r2.tax;
   const totalInsurance = r1.insurance + r2.insurance;
   const totalNet = r1.net + r2.net;
+  const totalIncome = r1.income + r2.income;
 
-  lastDualResult = {r1, r2, totalTax, totalInsurance, totalNet, prop1, prop2:1-prop1, exempt1, exempt2};
+  lastDualResult = {r1, r2, totalTax, totalInsurance, totalNet, totalIncome};
 
   document.getElementById('dual-results').innerHTML = `
     <div class="card">
-      <h3 class="card-title">📊 نتائج حالة الجهتين — الطريقة النسبية</h3>
+      <h3 class="card-title">📊 نتائج الاحتساب — العمل لدى جهتين</h3>
+
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;">
         <div style="background:#f8f8f8;border-radius:10px;padding:16px;text-align:center;">
           <div style="font-size:12px;color:#888;margin-bottom:8px;">إجمالي الدخل السنوي</div>
@@ -662,55 +686,276 @@ function calculateDual(){
           <div style="font-size:22px;font-weight:bold;color:var(--green);">${fmt0(totalNet)} ج.م</div>
         </div>
       </div>
+
       <table class="table">
-        <tr><th>البند</th><th>الجهة الأولى</th><th>الجهة الثانية</th><th>الإجمالي</th></tr>
-        <tr><td>الدخل السنوي</td><td>${fmt0(r1.income)}</td><td>${fmt0(r2.income)}</td><td style="font-weight:bold;">${fmt0(totalIncome)}</td></tr>
-        <tr><td>التأمينات</td><td style="color:var(--red);">${fmt0(r1.insurance)}</td><td style="color:var(--red);">${fmt0(r2.insurance)}</td><td style="color:var(--red);">${fmt0(totalInsurance)}</td></tr>
-        <tr><td>الإعفاء الشخصي</td><td>${hasPersonal1?fmt0(20000):'0'}</td><td>${hasPersonal1?'0':fmt0(20000)}</td><td>20,000</td></tr>
-        <tr><td>الشريحة المعفاة</td><td>${fmt0(exempt1)} (${(prop1*100).toFixed(1)}%)</td><td>${fmt0(exempt2)} (${((1-prop1)*100).toFixed(1)}%)</td><td>40,000</td></tr>
-        <tr><td>الوعاء الضريبي</td><td>${fmt0(r1.taxable)}</td><td>${fmt0(r2.taxable)}</td><td style="font-weight:bold;">${fmt0(r1.taxable+r2.taxable)}</td></tr>
-        <tr style="background:#fff3e0;"><td style="font-weight:bold;color:var(--red);">الضريبة السنوية</td><td style="font-weight:bold;color:var(--red);">${fmt0(r1.tax)}</td><td style="font-weight:bold;color:var(--red);">${fmt0(r2.tax)}</td><td style="font-weight:bold;color:var(--red);font-size:16px;">${fmt0(totalTax)}</td></tr>
-        <tr style="background:#E8F5E9;"><td style="font-weight:bold;color:var(--green);">الصافي الشهري</td><td style="font-weight:bold;color:var(--green);">${fmt0(r1.net)}</td><td style="font-weight:bold;color:var(--green);">${fmt0(r2.net)}</td><td style="font-weight:bold;color:var(--green);font-size:16px;">${fmt0(totalNet)}</td></tr>
+        <tr>
+          <th>البند</th>
+          <th style="background:var(--gold);color:#1A1A1A;">الجهة الرئيسية</th>
+          <th style="background:var(--gold-dark);color:#fff;">الجهة الثانوية</th>
+          <th>الإجمالي</th>
+        </tr>
+        <tr>
+          <td>الدخل السنوي</td>
+          <td>${fmt0(r1.income)} ج.م</td>
+          <td>${fmt0(r2.income)} ج.م</td>
+          <td style="font-weight:bold;">${fmt0(totalIncome)} ج.م</td>
+        </tr>
+        <tr>
+          <td>التأمينات السنوية</td>
+          <td style="color:var(--red);">${fmt0(r1.insurance)} ج.م</td>
+          <td style="color:var(--red);">${fmt0(r2.insurance)} ج.م</td>
+          <td style="color:var(--red);">${fmt0(totalInsurance)} ج.م</td>
+        </tr>
+        <tr style="background:#E8F5E9;">
+          <td>الإعفاء الشخصي</td>
+          <td style="font-weight:bold;color:var(--green);">${hasPersonal1?fmt0(20000):'0'} ج.م</td>
+          <td style="font-weight:bold;color:var(--red);">0 ج.م</td>
+          <td style="font-weight:bold;">20,000 ج.م</td>
+        </tr>
+        <tr style="background:#E8F5E9;">
+          <td>الشريحة المعفاة</td>
+          <td style="font-weight:bold;color:var(--green);">40,000 ج.م</td>
+          <td style="font-weight:bold;color:var(--red);">0 ج.م</td>
+          <td style="font-weight:bold;">40,000 ج.م</td>
+        </tr>
+        <tr>
+          <td>الوعاء الضريبي</td>
+          <td>${fmt0(r1.taxable)} ج.م</td>
+          <td>${fmt0(r2.taxable)} ج.م</td>
+          <td style="font-weight:bold;">${fmt0(r1.taxable+r2.taxable)} ج.م</td>
+        </tr>
+        <tr style="background:#fff3e0;">
+          <td style="font-weight:bold;color:var(--red);">الضريبة السنوية</td>
+          <td style="font-weight:bold;color:var(--red);">${fmt0(r1.tax)} ج.م</td>
+          <td style="font-weight:bold;color:var(--red);">${fmt0(r2.tax)} ج.م</td>
+          <td style="font-weight:bold;color:var(--red);font-size:16px;">${fmt0(totalTax)} ج.م</td>
+        </tr>
+        <tr style="background:#E8F5E9;">
+          <td style="font-weight:bold;color:var(--green);">الصافي الشهري</td>
+          <td style="font-weight:bold;color:var(--green);">${fmt0(r1.net)} ج.م</td>
+          <td style="font-weight:bold;color:var(--green);">${fmt0(r2.net)} ج.م</td>
+          <td style="font-weight:bold;color:var(--green);font-size:16px;">${fmt0(totalNet)} ج.م</td>
+        </tr>
       </table>
     </div>`;
 
-  const m1 = totalTax;
-  const m2 = computeDualEmployer(s1*12, all1*12, ins1, 40000, hasPersonal1?20000:0).tax + computeDualEmployer(s2*12, all2*12, ins2, 0, hasPersonal1?0:20000).tax;
-  const m3 = computeDualEmployer(s1*12, all1*12, ins1, 0, hasPersonal1?20000:0).tax + computeDualEmployer(s2*12, all2*12, ins2, 40000, hasPersonal1?0:20000).tax;
-  const m4 = computeDualEmployer(s1*12, all1*12, ins1, 20000, hasPersonal1?20000:0).tax + computeDualEmployer(s2*12, all2*12, ins2, 20000, hasPersonal1?0:20000).tax;
+  // Render the worked example
+  renderDualExample(hasPersonal1);
+}
 
-  document.getElementById('dual-methods').innerHTML = `
+function renderDualExample(hasPersonal1){
+  const exSalary1 = 15000;
+  const exIns1 = 15000;
+  const exAll1 = 0;
+  const exSalary2 = 10000;
+  const exIns2 = 10000;
+  const exAll2 = 0;
+
+  const exR1 = computeDualEmployer(exSalary1*12, exAll1*12, exIns1, 40000, 20000);
+  const exR2 = computeDualEmployer(exSalary2*12, exAll2*12, exIns2, 0, 0);
+
+  const exTotalTax = exR1.tax + exR2.tax;
+  const exTotalIns = exR1.insurance + exR2.insurance;
+  const exTotalNet = exR1.net + exR2.net;
+  const exTotalIncome = exR1.income + exR2.income;
+
+  document.getElementById('dual-example-results').innerHTML = `
     <table class="table">
-      <tr><th>طريقة التوزيع</th><th>الجهة الأولى</th><th>الجهة الثانية</th><th>إجمالي الضريبة</th><th>الأفضلية</th></tr>
-      <tr style="background:#E8F5E9;font-weight:bold;">
-        <td>نسبي (حسب الدخل)</td>
-        <td>${fmt0(exempt1)}</td><td>${fmt0(exempt2)}</td>
-        <td style="color:var(--green);font-weight:bold;">${fmt0(m1)} ج.م</td>
-        <td><span style="background:#4CAF50;color:#fff;padding:2px 10px;border-radius:12px;font-size:12px;">✓ الأقل ضريبة</span></td>
+      <tr>
+        <th>البند</th>
+        <th style="background:var(--gold);color:#1A1A1A;">الجهة الرئيسية (15,000 ج.م/شهر)</th>
+        <th style="background:var(--gold-dark);color:#fff;">الجهة الثانوية (10,000 ج.م/شهر)</th>
+        <th>الإجمالي</th>
       </tr>
       <tr>
-        <td>كامل للجهة الأولى</td>
-        <td>40,000</td><td>0</td>
-        <td>${fmt0(m2)} ج.م</td>
-        <td>${m2===Math.min(m1,m2,m3,m4)?'<span style="color:var(--green);">✓</span>':'—'}</td>
+        <td>الدخل السنوي</td>
+        <td>${fmt0(exR1.income)} ج.م</td>
+        <td>${fmt0(exR2.income)} ج.م</td>
+        <td style="font-weight:bold;">${fmt0(exTotalIncome)} ج.م</td>
       </tr>
       <tr>
-        <td>كامل للجهة الثانية</td>
-        <td>0</td><td>40,000</td>
-        <td>${fmt0(m3)} ج.م</td>
-        <td>${m3===Math.min(m1,m2,m3,m4)?'<span style="color:var(--green);">✓</span>':'—'}</td>
+        <td>التأمينات السنوية</td>
+        <td style="color:var(--red);">${fmt0(exR1.insurance)} ج.م</td>
+        <td style="color:var(--red);">${fmt0(exR2.insurance)} ج.م</td>
+        <td style="color:var(--red);">${fmt0(exTotalIns)} ج.م</td>
+      </tr>
+      <tr style="background:#E8F5E9;">
+        <td>الإعفاء الشخصي</td>
+        <td style="font-weight:bold;color:var(--green);">20,000 ج.م</td>
+        <td style="font-weight:bold;color:var(--red);">0 ج.م</td>
+        <td style="font-weight:bold;">20,000 ج.م</td>
+      </tr>
+      <tr style="background:#E8F5E9;">
+        <td>الشريحة المعفاة</td>
+        <td style="font-weight:bold;color:var(--green);">40,000 ج.م</td>
+        <td style="font-weight:bold;color:var(--red);">0 ج.م</td>
+        <td style="font-weight:bold;">40,000 ج.م</td>
       </tr>
       <tr>
-        <td>تقسيم متساوٍ (20,000 لكل)</td>
-        <td>20,000</td><td>20,000</td>
-        <td>${fmt0(m4)} ج.م</td>
-        <td>${m4===Math.min(m1,m2,m3,m4)?'<span style="color:var(--green);">✓</span>':'—'}</td>
+        <td>الوعاء الضريبي</td>
+        <td>${fmt0(exR1.taxable)} ج.م</td>
+        <td>${fmt0(exR2.taxable)} ج.م</td>
+        <td style="font-weight:bold;">${fmt0(exR1.taxable+exR2.taxable)} ج.م</td>
       </tr>
-    </table>
-    <div class="warning-box" style="margin-top:16px;">
-      <b>ملاحظة مهنية:</b> الطريقة النسبية (حسب نسبة دخل كل جهة) تُنتج أقل إجمالي ضريبة في معظم الحالات. لكن التطبيق الفعلي يخضع لتعليمات مصلحة الضرائب المصرية.
+      <tr style="background:#fff3e0;">
+        <td style="font-weight:bold;color:var(--red);">الضريبة السنوية</td>
+        <td style="font-weight:bold;color:var(--red);">${fmt0(exR1.tax)} ج.م</td>
+        <td style="font-weight:bold;color:var(--red);">${fmt0(exR2.tax)} ج.م</td>
+        <td style="font-weight:bold;color:var(--red);font-size:16px;">${fmt0(exTotalTax)} ج.م</td>
+      </tr>
+      <tr style="background:#E8F5E9;">
+        <td style="font-weight:bold;color:var(--green);">الصافي الشهري</td>
+        <td style="font-weight:bold;color:var(--green);">${fmt0(exR1.net)} ج.م</td>
+        <td style="font-weight:bold;color:var(--green);">${fmt0(exR2.net)} ج.م</td>
+        <td style="font-weight:bold;color:var(--green);font-size:16px;">${fmt0(exTotalNet)} ج.م</td>
+      </tr>
+    </table>`;
+
+  // Build detailed steps
+  const monthlyIns1 = Math.min(exIns1, 16700) * 0.11;
+  const monthlyIns2 = Math.min(exIns2, 16700) * 0.11;
+  const annualIns1 = monthlyIns1 * 12;
+  const annualIns2 = monthlyIns2 * 12;
+  const netAfterIns1 = exR1.income - annualIns1;
+  const netAfterIns2 = exR2.income - annualIns2;
+  const afterPersonal1 = Math.max(0, netAfterIns1 - 20000);
+
+  let primaryBracketHtml = '';
+  let stepNum = 1;
+  for(const b of BRACKETS){
+    if(afterPersonal1 <= 0) break;
+    const amount = Math.min(afterPersonal1, b.high - b.low);
+    const tax = amount * b.rate;
+    if(amount > 0) {
+      primaryBracketHtml += `
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">${stepNum}</span>الشريحة ${b.label} ${b.rate > 0 ? '(' + (b.rate*100) + '%)' : ''}</div>
+          <div class="step-formula">المبلغ الواقع في الشريحة = min(${fmt0(afterPersonal1)}, ${fmt0(b.high - b.low)}) = ${fmt0(amount)} ج.م</div>
+          ${b.rate > 0 ? `<div class="step-formula">الضريبة = ${fmt0(amount)} × ${b.rate} = ${fmt0(tax)} ج.م</div>` : `<div class="step-formula">معفاة بالكامل = 0 ج.م</div>`}
+        </div>`;
+      stepNum++;
+    }
+    afterPersonal1 -= amount;
+  }
+
+  let secondaryBracketHtml = '';
+  let taxable2 = exR2.taxable;
+  let stepNum2 = 1;
+  for(const b of BRACKETS){
+    if(taxable2 <= 0) break;
+    const amount = Math.min(taxable2, b.high - b.low);
+    const tax = amount * b.rate;
+    if(amount > 0) {
+      secondaryBracketHtml += `
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">${stepNum2}</span>الشريحة ${b.label} ${b.rate > 0 ? '(' + (b.rate*100) + '%)' : ''}</div>
+          <div class="step-formula">المبلغ الواقع في الشريحة = min(${fmt0(taxable2)}, ${fmt0(b.high - b.low)}) = ${fmt0(amount)} ج.م</div>
+          ${b.rate > 0 ? `<div class="step-formula">الضريبة = ${fmt0(amount)} × ${b.rate} = ${fmt0(tax)} ج.م</div>` : `<div class="step-formula">معفاة بالكامل = 0 ج.م</div>`}
+        </div>`;
+      stepNum2++;
+    }
+    taxable2 -= amount;
+  }
+
+  document.getElementById('dual-example-steps').innerHTML = `
+    <div style="background:#fafafa;border-radius:8px;padding:20px;border:1px solid #e2e2e2;">
+      <h4 style="color:var(--gold-dark);margin:0 0 16px;font-size:15px;border-bottom:1px solid #e2e2e2;padding-bottom:8px;">🔢 خطوات الحساب التفصيلية</h4>
+
+      <div style="margin-bottom:20px;">
+        <h5 style="color:var(--gold);margin:0 0 12px;font-size:14px;">الجهة الرئيسية (15,000 ج.م/شهر)</h5>
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">1</span>إجمالي الدخل السنوي</div>
+          <div class="step-formula">15,000 × 12 = 180,000 ج.م</div>
+        </div>
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">2</span>التأمينات السنوية</div>
+          <div class="step-formula">أجر الاشتراك = 15,000 ج.م (ضمن الحدود)</div>
+          <div class="step-formula">اشتراك شهري = 15,000 × 11% = ${fmt0(monthlyIns1)} ج.م</div>
+          <div class="step-formula">اشتراك سنوي = ${fmt0(monthlyIns1)} × 12 = ${fmt0(annualIns1)} ج.م</div>
+        </div>
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">3</span>الإعفاء الشخصي</div>
+          <div class="step-formula">20,000 ج.م (يُطبَّق لدى الجهة الرئيسية فقط)</div>
+        </div>
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">4</span>الشريحة المعفاة</div>
+          <div class="step-formula">40,000 ج.م (يُطبَّق لدى الجهة الرئيسية فقط)</div>
+        </div>
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">5</span>الوعاء الضريبي</div>
+          <div class="step-formula">180,000 − ${fmt0(annualIns1)} − 20,000 − 40,000 = ${fmt0(exR1.taxable)} ج.م</div>
+        </div>
+        ${primaryBracketHtml || '<div class="step-card"><div class="step-title">لا توجد ضريبة مستحقة</div></div>'}
+        <div class="step-card" style="border-right-color:var(--red);background:#FFF3E0;">
+          <div class="step-title">الضريبة السنوية</div>
+          <div class="step-formula">${fmt0(exR1.tax)} ج.م</div>
+        </div>
+        <div class="step-card" style="border-right-color:var(--red);">
+          <div class="step-title">الضريبة الشهرية</div>
+          <div class="step-formula">${fmt0(exR1.tax)} ÷ 12 = ${fmt0(exR1.tax/12)} ج.م</div>
+        </div>
+        <div class="step-card" style="border-right-color:var(--green);background:#E8F5E9;">
+          <div class="step-title">صافي المرتب الشهري</div>
+          <div class="step-formula">(180,000 − ${fmt0(annualIns1)} − ${fmt0(exR1.tax)}) ÷ 12 = ${fmt0(exR1.net)} ج.م</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <h5 style="color:var(--gold-dark);margin:0 0 12px;font-size:14px;">الجهة الثانوية (10,000 ج.م/شهر)</h5>
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">1</span>إجمالي الدخل السنوي</div>
+          <div class="step-formula">10,000 × 12 = 120,000 ج.م</div>
+        </div>
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">2</span>التأمينات السنوية</div>
+          <div class="step-formula">أجر الاشتراك = 10,000 ج.م (ضمن الحدود)</div>
+          <div class="step-formula">اشتراك شهري = 10,000 × 11% = ${fmt0(monthlyIns2)} ج.م</div>
+          <div class="step-formula">اشتراك سنوي = ${fmt0(monthlyIns2)} × 12 = ${fmt0(annualIns2)} ج.م</div>
+        </div>
+        <div class="step-card" style="background:#FFF3E0;">
+          <div class="step-title"><span class="step-num">3</span>الإعفاء الشخصي</div>
+          <div class="step-formula">0 ج.م (لا يُطبَّق لدى الجهة الثانوية)</div>
+        </div>
+        <div class="step-card" style="background:#FFF3E0;">
+          <div class="step-title"><span class="step-num">4</span>الشريحة المعفاة</div>
+          <div class="step-formula">0 ج.م (لا تُطبَّق لدى الجهة الثانوية)</div>
+        </div>
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">5</span>الوعاء الضريبي</div>
+          <div class="step-formula">120,000 − ${fmt0(annualIns2)} − 0 − 0 = ${fmt0(exR2.taxable)} ج.م</div>
+        </div>
+        ${secondaryBracketHtml || '<div class="step-card"><div class="step-title">لا توجد ضريبة مستحقة</div></div>'}
+        <div class="step-card" style="border-right-color:var(--red);background:#FFF3E0;">
+          <div class="step-title">الضريبة السنوية</div>
+          <div class="step-formula">${fmt0(exR2.tax)} ج.م</div>
+        </div>
+        <div class="step-card" style="border-right-color:var(--red);">
+          <div class="step-title">الضريبة الشهرية</div>
+          <div class="step-formula">${fmt0(exR2.tax)} ÷ 12 = ${fmt0(exR2.tax/12)} ج.م</div>
+        </div>
+        <div class="step-card" style="border-right-color:var(--green);background:#E8F5E9;">
+          <div class="step-title">صافي المرتب الشهري</div>
+          <div class="step-formula">(120,000 − ${fmt0(annualIns2)} − ${fmt0(exR2.tax)}) ÷ 12 = ${fmt0(exR2.net)} ج.م</div>
+        </div>
+      </div>
+
+      <div style="background:#E8F5E9;padding:16px;border-radius:8px;border:2px solid #4CAF50;text-align:center;">
+        <div style="font-size:14px;color:#555;margin-bottom:8px;">إجمالي الضريبة السنوية</div>
+        <div style="font-size:24px;font-weight:bold;color:var(--red);">${fmt0(exTotalTax)} ج.م</div>
+        <div style="font-size:14px;color:#555;margin-top:8px;">إجمالي الصافي الشهري: <span style="font-weight:bold;color:var(--green);font-size:18px;">${fmt0(exTotalNet)} ج.م</span></div>
+      </div>
     </div>`;
 }
+
+function toggleDualExampleSteps(){
+  const el = document.getElementById('dual-example-steps');
+  if(el.style.display === 'none'){
+    el.style.display = 'block';
+  } else {
+    el.style.display = 'none';
+  }
+}
+
 
 // ===== EXAMPLES =====
 function generateExampleSteps(ex, r) {
@@ -879,6 +1124,23 @@ function toggleExampleDetail(id) {
 }
 
 // ===== COMPARE =====
+function toggleCompareExplain(){
+  const body = document.getElementById('compare-explain-body');
+  const arrow = document.getElementById('compare-explain-arrow');
+  const header = document.getElementById('compare-explain-header');
+  if(!body) return;
+  const isOpen = body.classList.contains('open');
+  if(isOpen){
+    body.classList.remove('open');
+    arrow.style.transform='rotate(0deg)';
+    header.classList.remove('active');
+  } else {
+    body.classList.add('open');
+    arrow.style.transform='rotate(180deg)';
+    header.classList.add('active');
+  }
+}
+
 function updateCompare(salary){
   const s = parseFloat(salary)||20000;
   const ins = Math.min(s, 16700);
@@ -886,50 +1148,233 @@ function updateCompare(salary){
   const o = computeTaxOld(s*12, ins);
   const savings = o.totalTax - n.totalTax;
   const savingsPct = o.totalTax>0?(savings/o.totalTax*100).toFixed(1):0;
+  const monthlyDiff = n.netMonthly - o.netMonthly;
+
+  // Build bracket breakdown for explanation
+  let oldBracketHtml = '';
+  let remainingOld = Math.max(0, o.totalTax > 0 ? (s*12 - ins*0.11*12 - 15000) : 0);
+  let oldTaxAccum = 0;
+  for(const b of BRACKETS_OLD){
+    if(remainingOld <= 0) break;
+    const amount = Math.min(remainingOld, b.high - b.low);
+    const tax = amount * b.rate;
+    oldTaxAccum += tax;
+    if(amount > 0) {
+      oldBracketHtml += `<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:12px;border-bottom:1px dashed #eee;"><span>شريحة ${b.label}</span><span style="font-weight:600;">${fmt0(tax)} ج.م</span></div>`;
+    }
+    remainingOld -= amount;
+  }
+
+  let newBracketHtml = '';
+  for(const b of n.bracketDetails){
+    newBracketHtml += `<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:12px;border-bottom:1px dashed #eee;"><span>شريحة ${b.label}</span><span style="font-weight:600;">${fmt0(b.tax)} ج.م</span></div>`;
+  }
+
+  const annualGross = s * 12;
+  const annualInsOld = ins * 0.11 * 12;
+  const annualInsNew = ins * 0.11 * 12;
+  const oldTaxableBase = Math.max(0, annualGross - annualInsOld - 15000);
+  const newTaxableBase = n.afterPersonalExemption;
 
   document.getElementById('compare-results').innerHTML = `
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;text-align:center;">
-      <div style="background:#f8f8f8;padding:20px;border-radius:10px;">
-        <div style="font-size:12px;color:#888;margin-bottom:8px;">النظام القديم (قبل 7/2024)</div>
-        <div style="font-size:24px;font-weight:bold;color:var(--red);">${fmt0(o.totalTax)} ج.م</div>
-        <div style="font-size:12px;color:#888;margin-top:4px;">ضريبة سنوية</div>
-        <div style="font-size:14px;margin-top:8px;">صافي شهري: ${fmt0(o.netMonthly)} ج.م</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px;">
+      <!-- Old System Card -->
+      <div style="background:#fff;border-radius:10px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid var(--red);">
+        <div style="font-size:14px;font-weight:bold;color:var(--red);margin-bottom:16px;text-align:center;padding-bottom:10px;border-bottom:1px solid #eee;">النظام القديم (قبل 7/2024)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eee;font-size:13px;">
+            <span style="color:#888;">إجمالي الدخل السنوي</span>
+            <span style="font-weight:600;">${fmt0(annualGross)} ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eee;font-size:13px;">
+            <span style="color:#888;">التأمينات السنوية (11%)</span>
+            <span style="font-weight:600;color:var(--red);">− ${fmt0(annualInsOld)} ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eee;font-size:13px;">
+            <span style="color:#888;">الإعفاء الشخصي</span>
+            <span style="font-weight:600;color:var(--green);">− 15,000 ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eee;font-size:13px;">
+            <span style="color:#888;">صافي الوعاء الضريبي</span>
+            <span style="font-weight:600;color:var(--gold);">${fmt0(oldTaxableBase)} ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid var(--red);border-bottom:1px dashed #eee;font-size:14px;margin-top:4px;">
+            <span style="font-weight:bold;color:var(--red);">الضريبة السنوية</span>
+            <span style="font-weight:bold;color:var(--red);font-size:16px;">${fmt0(o.totalTax)} ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">
+            <span style="color:#888;">الضريبة الشهرية</span>
+            <span style="font-weight:600;color:var(--red);">${fmt0(o.monthlyTax)} ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;background:#f8f8f8;border-radius:6px;padding:10px;margin-top:4px;">
+            <span style="font-weight:bold;color:#1A1A1A;">صافي المرتب الشهري</span>
+            <span style="font-weight:bold;color:#1A1A1A;font-size:15px;">${fmt0(o.netMonthly)} ج.م</span>
+          </div>
+        </div>
       </div>
-      <div style="background:#E8F5E9;padding:20px;border-radius:10px;border:2px solid #4CAF50;">
-        <div style="font-size:12px;color:#888;margin-bottom:8px;">النظام الحالي (بعد 7/2024)</div>
-        <div style="font-size:24px;font-weight:bold;color:var(--green);">${fmt0(n.totalTax)} ج.م</div>
-        <div style="font-size:12px;color:#888;margin-top:4px;">ضريبة سنوية</div>
-        <div style="font-size:14px;margin-top:8px;">صافي شهري: ${fmt0(n.netMonthly)} ج.م</div>
+
+      <!-- Savings Reason Card -->
+      <div style="background:linear-gradient(135deg,#FFF8E1 0%,#fff 100%);border-radius:10px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid var(--gold);display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:14px;font-weight:bold;color:var(--gold-dark);margin-bottom:16px;text-align:center;padding-bottom:10px;border-bottom:1px solid #eee;">سبب التوفير</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="background:#fff;padding:12px;border-radius:8px;border-right:3px solid var(--green);">
+            <div style="font-size:12px;color:#888;margin-bottom:4px;">زيادة الإعفاء الشخصي</div>
+            <div style="font-size:15px;font-weight:bold;color:var(--green);">من 15,000 إلى 20,000 ج.م</div>
+            <div style="font-size:12px;color:#888;margin-top:2px;">زيادة بمقدار 5,000 ج.م سنويًا</div>
+          </div>
+          <div style="background:#fff;padding:12px;border-radius:8px;border-right:3px solid var(--blue);">
+            <div style="font-size:12px;color:#888;margin-bottom:4px;">تعديل الشرائح الضريبية</div>
+            <div style="font-size:15px;font-weight:bold;color:var(--blue);">توسيع الشريحة المعفاة</div>
+            <div style="font-size:12px;color:#888;margin-top:2px;">من 15,000 إلى 40,000 ج.م</div>
+          </div>
+          <div style="background:#E8F5E9;padding:14px;border-radius:8px;border:2px solid #4CAF50;text-align:center;">
+            <div style="font-size:12px;color:#888;margin-bottom:4px;">مقدار الوفر السنوي</div>
+            <div style="font-size:26px;font-weight:bold;color:var(--green);">${fmt0(savings)} ج.م</div>
+            <div style="font-size:12px;color:#888;margin-top:4px;">أقل بنسبة ${savingsPct}%</div>
+          </div>
+          <div style="background:#fff;padding:12px;border-radius:8px;border-right:3px solid var(--gold);text-align:center;">
+            <div style="font-size:12px;color:#888;margin-bottom:4px;">الزيادة الشهرية في صافي المرتب</div>
+            <div style="font-size:20px;font-weight:bold;color:var(--gold);">+${fmt0(monthlyDiff)} ج.م</div>
+          </div>
+        </div>
       </div>
-      <div style="background:#FFF8E1;padding:20px;border-radius:10px;">
-        <div style="font-size:12px;color:#888;margin-bottom:8px;">الفرق (توفير سنوي)</div>
-        <div style="font-size:24px;font-weight:bold;color:var(--gold);">${fmt0(savings)} ج.م</div>
-        <div style="font-size:12px;color:#888;margin-top:4px;">أقل بنسبة ${savingsPct}%</div>
-        <div style="font-size:14px;margin-top:8px;">زيادة صافي شهري: ${fmt0(n.netMonthly-o.netMonthly)} ج.م</div>
+
+      <!-- New System Card -->
+      <div style="background:#fff;border-radius:10px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid var(--green);">
+        <div style="font-size:14px;font-weight:bold;color:var(--green);margin-bottom:16px;text-align:center;padding-bottom:10px;border-bottom:1px solid #eee;">النظام الحالي (بعد 7/2024)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eee;font-size:13px;">
+            <span style="color:#888;">إجمالي الدخل السنوي</span>
+            <span style="font-weight:600;">${fmt0(annualGross)} ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eee;font-size:13px;">
+            <span style="color:#888;">التأمينات السنوية (11%)</span>
+            <span style="font-weight:600;color:var(--red);">− ${fmt0(annualInsNew)} ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eee;font-size:13px;">
+            <span style="color:#888;">الإعفاء الشخصي</span>
+            <span style="font-weight:600;color:var(--green);">− 20,000 ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #eee;font-size:13px;">
+            <span style="color:#888;">صافي الوعاء الضريبي</span>
+            <span style="font-weight:600;color:var(--gold);">${fmt0(newTaxableBase)} ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid var(--green);border-bottom:1px dashed #eee;font-size:14px;margin-top:4px;">
+            <span style="font-weight:bold;color:var(--green);">الضريبة السنوية</span>
+            <span style="font-weight:bold;color:var(--green);font-size:16px;">${fmt0(n.totalTax)} ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">
+            <span style="color:#888;">الضريبة الشهرية</span>
+            <span style="font-weight:600;color:var(--green);">${fmt0(n.monthlyTax)} ج.م</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;background:#E8F5E9;border-radius:6px;padding:10px;margin-top:4px;">
+            <span style="font-weight:bold;color:var(--green);">صافي المرتب الشهري</span>
+            <span style="font-weight:bold;color:var(--green);font-size:15px;">${fmt0(n.netMonthly)} ج.م</span>
+          </div>
+        </div>
       </div>
     </div>`;
 
   const salaries = [8000, 12000, 15000, 20000, 25000, 30000, 40000, 50000];
   document.getElementById('compare-table').innerHTML = `
     <table class="table">
-      <tr><th>المرتب الشهري</th><th>ضريبة قديمة</th><th>ضريبة حالية</th><th>التوفير السنوي</th><th>الصافي الشهري (جديد)</th></tr>
+      <tr>
+        <th>المرتب الشهري</th>
+        <th>ضريبة النظام القديم</th>
+        <th>ضريبة النظام الجديد</th>
+        <th>الفرق السنوي</th>
+        <th>الفرق الشهري</th>
+        <th>صافي المرتب قبل</th>
+        <th>صافي المرتب بعد</th>
+      </tr>
       ${salaries.map((sal,idx)=>{
         const ins = Math.min(sal, 16700);
         const nn = computeTax(sal*12, 0, 0, ins, 0.11);
         const oo = computeTaxOld(sal*12, ins);
         const sav = oo.totalTax - nn.totalTax;
+        const monthlySav = nn.netMonthly - oo.netMonthly;
         return `<tr style="background:${idx%2===0?'#fff':'#fafafa'}">
           <td style="font-weight:600;">${sal.toLocaleString()} ج.م</td>
           <td style="color:var(--red);">${fmt0(oo.totalTax)}</td>
-          <td style="color:var(--green);">${fmt0(nn.totalTax)}</td>
+          <td style="color:var(--green);font-weight:bold;">${fmt0(nn.totalTax)}</td>
           <td style="color:var(--gold);font-weight:bold;">${sav>0?'+':''}${fmt0(sav)}</td>
-          <td>${fmt0(nn.netMonthly)}</td>
+          <td style="color:var(--green);font-weight:bold;">${monthlySav>0?'+':''}${fmt0(monthlySav)}</td>
+          <td>${fmt0(oo.netMonthly)}</td>
+          <td style="font-weight:bold;">${fmt0(nn.netMonthly)}</td>
         </tr>`;
       }).join('')}
-    </table>`;
-}
+    </table>
 
-// ===== EXPORT =====
+    <div style="margin-top:20px;">
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleCompareExplain()" id="compare-explain-header">
+          <span style="font-size:20px;">🔍</span>
+          <span class="accordion-title">كيف تم احتساب هذه النتائج؟</span>
+          <span class="accordion-arrow" id="compare-explain-arrow">▼</span>
+        </div>
+        <div class="accordion-body" id="compare-explain-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div>
+              <h4 style="color:var(--red);margin:0 0 12px;font-size:14px;border-bottom:1px solid #eee;padding-bottom:8px;">النظام القديم</h4>
+              <div style="font-size:13px;color:#555;line-height:2;">
+                <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #eee;">
+                  <span>إجمالي الدخل السنوي</span><span style="font-weight:600;">${fmt0(annualGross)} ج.م</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #eee;">
+                  <span>التأمينات السنوية</span><span style="font-weight:600;color:var(--red);">− ${fmt0(annualInsOld)} ج.م</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #eee;">
+                  <span>الإعفاء الشخصي</span><span style="font-weight:600;color:var(--green);">− 15,000 ج.م</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #eee;">
+                  <span>الوعاء الضريبي</span><span style="font-weight:600;color:var(--gold);">${fmt0(oldTaxableBase)} ج.م</span>
+                </div>
+                <div style="margin-top:8px;padding:8px;background:#f8f8f8;border-radius:6px;">
+                  <div style="font-size:12px;font-weight:bold;color:#555;margin-bottom:6px;">توزيع الضريبة على الشرائح:</div>
+                  ${oldBracketHtml || '<div style="font-size:12px;color:#888;">لا توجد ضريبة مستحقة</div>'}
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid var(--red);margin-top:8px;">
+                  <span style="font-weight:bold;color:var(--red);">الضريبة النهائية</span>
+                  <span style="font-weight:bold;color:var(--red);">${fmt0(o.totalTax)} ج.م</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:4px 0;">
+                  <span>صافي المرتب الشهري</span><span style="font-weight:bold;">${fmt0(o.netMonthly)} ج.م</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h4 style="color:var(--green);margin:0 0 12px;font-size:14px;border-bottom:1px solid #eee;padding-bottom:8px;">النظام الجديد</h4>
+              <div style="font-size:13px;color:#555;line-height:2;">
+                <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #eee;">
+                  <span>إجمالي الدخل السنوي</span><span style="font-weight:600;">${fmt0(annualGross)} ج.م</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #eee;">
+                  <span>التأمينات السنوية</span><span style="font-weight:600;color:var(--red);">− ${fmt0(annualInsNew)} ج.م</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #eee;">
+                  <span>الإعفاء الشخصي</span><span style="font-weight:600;color:var(--green);">− 20,000 ج.م</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #eee;">
+                  <span>الوعاء الضريبي</span><span style="font-weight:600;color:var(--gold);">${fmt0(newTaxableBase)} ج.م</span>
+                </div>
+                <div style="margin-top:8px;padding:8px;background:#f8f8f8;border-radius:6px;">
+                  <div style="font-size:12px;font-weight:bold;color:#555;margin-bottom:6px;">توزيع الضريبة على الشرائح:</div>
+                  ${newBracketHtml || '<div style="font-size:12px;color:#888;">لا توجد ضريبة مستحقة</div>'}
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid var(--green);margin-top:8px;">
+                  <span style="font-weight:bold;color:var(--green);">الضريبة النهائية</span>
+                  <span style="font-weight:bold;color:var(--green);">${fmt0(n.totalTax)} ج.م</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:4px 0;">
+                  <span>صافي المرتب الشهري</span><span style="font-weight:bold;">${fmt0(n.netMonthly)} ج.م</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}// ===== EXPORT =====
 function updateExportPreview(){
   if(!savedReport){
     document.getElementById('export-preview').innerHTML = 'لا توجد بيانات محفوظة بعد. استخدم الحاسبة ثم اضغط "حفظ للتصدير".';
